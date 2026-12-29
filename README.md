@@ -1,8 +1,8 @@
 # Agent Reliability Skills
 
-Six agent skills learned the hard way: each one exists because a real personal-agent workflow failed in a specific, repeatable way, and a passive note in memory did not stop it from happening again.
+Seven agent skills learned the hard way: each one exists because a real personal-agent workflow failed in a specific, repeatable way, and a passive note in memory did not stop it from happening again.
 
-These are not capability skills. They do not teach an agent a new API or framework. They are guardrails for the moments where agents most often lose a user's trust: stating a fact before checking it, asking for information they already hold, acting on the wrong account, burning approval prompts, cancelling approved work on an ambiguous message, and retrying a login a site has already blocked.
+These are not capability skills. They do not teach an agent a new API or framework. They are guardrails for the moments where agents most often lose a user's trust: stating a fact before checking it, asking for information they already hold, acting on the wrong account, burning approval prompts, cancelling approved work on an ambiguous message, retrying a login a site has already blocked, and splitting one support claim into duplicate cases that go nowhere.
 
 ## The skills
 
@@ -14,6 +14,7 @@ These are not capability skills. They do not teach an agent a new API or framewo
 | [approval-prompt-planning](skills/approval-prompt-planning/SKILL.md) | Wasting expiring approval prompts on setup and status checks, reporting work stuck from a timeout alone, or retrying an expired prompt unchanged. Check real state first, budget approvals before starting, and spend each approval on a full round. |
 | [cross-chat-instruction-conflicts](skills/cross-chat-instruction-conflicts/SKILL.md) | Cancelling approved work because a short dismissal in another chat was read as covering it. Scope every approval and dismissal to the proposal it answered, and clarify in the topic chat before tearing anything down. |
 | [cloud-browser-login-blocks](skills/cloud-browser-login-blocks/SKILL.md) | Retrying a password against a site that silently blocks cloud browsers, then asking the user to change a password that was never wrong. Recognize the silent loop, stop, and move to a browser on the user's device. |
+| [support-case-escalation](skills/support-case-escalation/SKILL.md) | Chasing a refund or missing points by resubmitting the chatbot form, which opens a new case and splits the history. Keep one case number as the single thread, carry the full facts in every follow-up, and escalate by email or phone instead. |
 
 ## Install
 
