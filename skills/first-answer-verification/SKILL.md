@@ -85,3 +85,15 @@ license: MIT
 - Correct a wrong first answer plainly, name the source that settles it, and record the correction with its cause.
 
 - Leave the claim out when you cannot verify it in time, and say what would verify it.
+
+## Assert invariants at write time, not at review time
+
+- Treat a check on a total as no check at all when the error can offset itself. A sign error in a ledger entry leaves every total looking reasonable, so the check has to run at write time, not at review time.
+
+- Send amount and direction as separate fields. The amount is always positive, and direction is its own field, so one sign character never decides whether money came in or went out.
+
+- Read back every write immediately and assert the balance delta. An expense must lower the balance by exactly that amount, income must raise it by exactly that amount, and anything else stops the import instead of letting later entries bury the error.
+
+- Reconcile the running balance chain against the source statement. A break in the chain halts the batch and gets investigated before more entries are added, because a chain that no longer reconciles means at least one earlier write was wrong even when each total looked fine.
+
+- Apply the same pattern beyond ledgers. For any write with a known direction or bound, state the invariant before the write, read the result back, and assert the invariant held before calling the work done.
